@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AK Studio" />
+  <title>AK Content Studio</title>
+  <meta name="claude:search" content="استوديو عربي لصانع المحتوى بأسلوب Liquid Glass داكن: لكل فيديو رقم ومساحة عمل تجمع الفكرة والهوكات والسكربت ونسخه والمصادر والبرومتات واللقطات والمونتاج والنشر، مع رادار ترند يدوي ومكتبة شخصية وبحث شامل وتليبرومتر. A dark navy glass content-creator studio app for iPhone and MacBook with KPI cards, a teleprompter, script editor, prompt library and shot list, saved in the browser with JSON backup." />
+  <meta name="theme-color" content="#0e1822" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="shell">
+    <aside class="sidebar glass" id="sidebar"></aside>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="avatar">AK</span>
+          <strong>AK Content Studio</strong>
+        </div>
+        <div class="actions">
+          <span class="save-info" id="saveInfo"></span>
+          <button class="icon-btn" onclick="openQuickSheet()" aria-label="بحث شامل" id="quickBtn"></button>
+          <button class="icon-btn" onclick="toggleTheme()" aria-label="تبديل الوضع النهاري والليلي" id="themeBtn"></button>
+        </div>
+      </header>
+
+      <main id="view"></main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="التنقل"></nav>
+
+  <div class="sheet-backdrop" id="quickSheet" onclick="if(event.target===this)closeQuickSheet()">
+    <div class="sheet glass">
+      <div class="row" style="margin-bottom:12px">
+        <h3>بحث شامل</h3>
+        <button class="btn sm" onclick="closeQuickSheet()">إغلاق</button>
+      </div>
+      <input class="field" id="quickSearch" placeholder="ابحث في المشاريع، السكربتات، الهوكات، المصادر، البرومتات، القوالب..." oninput="renderQuickResults()" autocomplete="off" />
+      <div id="quickResults" style="display:grid;gap:8px"></div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="moreSheet" onclick="if(event.target===this)closeMore()">
+    <div class="sheet glass">
+      <div class="row" style="margin-bottom:12px">
+        <h3>كل الأقسام</h3>
+        <button class="btn sm" onclick="closeMore()">إغلاق</button>
+      </div>
+      <div class="more-grid" id="moreGrid"></div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop dlg" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="sheet glass">
+      <h3 id="dlgTitle"></h3>
+      <p id="dlgMsg"></p>
+      <div class="dlg-btns" id="dlgBtns"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
